@@ -40,8 +40,8 @@ export type WindowTab = {
   works?: WorkThumb[];
   /** Big highlighted numbers, e.g. { value: "500+", label: "productos" }. */
   stats?: { value: string; label: string }[];
-  /** CV-style entries: role, organization, period and bullet points. */
-  entries?: { title: string; org: string; period: string; points: string[] }[];
+  /** CV-style entries: role, organization, period, bullet points and an optional line of tags (tools). */
+  entries?: { title: string; org: string; period: string; points: string[]; tags?: string[] }[];
   /** Titled groups of short items (skills), laid out in columns when there is room. */
   groups?: { title: string; items: string[] }[];
   /** Small tags (tools), with an optional heading. */
@@ -349,8 +349,8 @@ export function getDockItems(lang: Locale): DockItem[] {
             label: tr("Sobre mí", "About me"),
             meta: "01",
             lead: tr(
-              "Diseñador digital que construye ecosistemas web orientados a negocio.",
-              "Digital designer who builds business-oriented web ecosystems.",
+              "Diseñador digital y multimedia · UX/UI · Diseño y desarrollo web con IA",
+              "Digital and multimedia designer · UX/UI · Web design and development with AI",
             ),
             paragraphs: [
               tr(
@@ -358,29 +358,34 @@ export function getDockItems(lang: Locale): DockItem[] {
                 `I am ${NAME.full} and I work under the name ${NAME.alias}.`,
               ),
               tr(
-                "Más de tres años combinando UX/UI, e-commerce, contenido audiovisual y pauta digital en Meta, para que cada elemento tenga una función dentro del recorrido del usuario.",
-                "Over three years combining UX/UI, e-commerce, audiovisual content and paid media on Meta, so that every element has a role in the user's journey.",
-              ),
-              tr(
-                "Hoy gestiono la tienda Shopify de Boho Chic SAS: creo productos de e-commerce con IA, automatizo procesos y mejoro la experiencia de compra.",
-                "Today I manage the Shopify store of Boho Chic SAS: I create e-commerce products with AI, automate processes and improve the shopping experience.",
+                "Más de 3 años de experiencia en diseño y desarrollo web, e-commerce y marketing digital. Llevo proyectos web de principio a fin, desde la investigación y la arquitectura de información hasta el desarrollo y la medición de resultados, e integro la IA en mi flujo de trabajo para optimizar procesos y acelerar entregas.",
+                "Over 3 years of experience in web design and development, e-commerce and digital marketing. I take web projects from start to finish, from research and information architecture to development and measuring results, and I bring AI into my workflow to optimize processes and speed up delivery.",
               ),
             ],
             stats: [
-              { value: "500+", label: tr("productos creados con IA", "products created with AI") },
-              { value: "10+", label: tr("tareas automatizadas", "automated tasks") },
-              { value: "20%", label: tr("de crecimiento en ventas", "sales growth") },
+              { value: "3+", label: tr("años de experiencia", "years of experience") },
+              { value: "20+", label: tr("proyectos entregados", "projects delivered") },
+              { value: "4", label: tr("aplicativos desarrollados con IA", "apps built with AI") },
             ],
             listTitle: tr("Puedo hacer...", "I can do..."),
             list: [
               tr(
-                "Sitios web y e-commerce (Shopify, Squarespace, WordPress)",
-                "Websites and e-commerce (Shopify, Squarespace, WordPress)",
+                "Sitios web y e-commerce (Shopify, WordPress, Squarespace)",
+                "Websites and e-commerce (Shopify, WordPress, Squarespace)",
               ),
               tr("Diseño de interfaces UX/UI", "UX/UI interface design"),
-              tr("Edición de video y contenido para redes", "Video editing and content for social media"),
-              tr("Pauta digital en Meta", "Paid media on Meta"),
-              tr("Automatización y productos con IA", "Automation and AI-powered products"),
+              tr(
+                "Aplicativos y desarrollo web con IA",
+                "Apps and web development with AI",
+              ),
+              tr(
+                "Email marketing y automatizaciones en Klaviyo",
+                "Email marketing and automations in Klaviyo",
+              ),
+              tr(
+                "Campañas en Meta Ads y edición de video",
+                "Meta Ads campaigns and video editing",
+              ),
             ],
             email: CONTACT.email,
             phone: CONTACT.whatsapp,
@@ -390,30 +395,28 @@ export function getDockItems(lang: Locale): DockItem[] {
             meta: "02",
             entries: [
               {
-                title: tr("Gestor Shopify", "Shopify Manager"),
-                org: "Boho Chic SAS",
-                period: tr("Julio 2026 – Presente", "July 2026 – Present"),
+                title: tr("Diseñador y desarrollador web", "Web Designer and Developer"),
+                org: "Free Spirit",
+                period: tr("2026 – Presente", "2026 – Present"),
                 points: [
                   tr(
-                    "Administro la tienda Shopify y la mejoro de forma continua.",
-                    "I manage the Shopify store and improve it continuously.",
+                    "Diseño, desarrollo y administración de la tienda en Shopify: diseño UX/UI, landings, actualización de promociones y email marketing.",
+                    "Design, development and management of the Shopify store: UX/UI design, landing pages, promotion updates and email marketing.",
                   ),
+                  tr("Creación de productos con IA.", "Product creation with AI."),
+                  tr("Automatización de procesos con IA.", "Process automation with AI."),
                   tr(
-                    "Creé más de 500 productos para el e-commerce con ayuda de IA.",
-                    "I created over 500 e-commerce products with the help of AI.",
+                    "Gestión de marketplaces: Falabella, Dafiti y Mercado Libre.",
+                    "Marketplace management: Falabella, Dafiti and Mercado Libre.",
                   ),
-                  tr(
-                    "Automaticé más de 10 tareas, desde correos hasta flows que mejoraron los procesos del negocio.",
-                    "I automated over 10 tasks, from emails to flows that improved the business's processes.",
-                  ),
-                  tr(
-                    "Diseñé secciones modernas y optimizadas para la tienda.",
-                    "I designed modern, optimized sections for the store.",
-                  ),
-                  tr(
-                    "Mejoré la experiencia de compra (UX/UI) y las ventas crecieron un 20%.",
-                    "I improved the shopping experience (UX/UI) and sales grew 20%.",
-                  ),
+                ],
+                tags: [
+                  "Shopify",
+                  "UX/UI",
+                  "Landings",
+                  "Email marketing",
+                  "Marketplaces",
+                  tr("IA", "AI"),
                 ],
               },
               {
@@ -422,26 +425,46 @@ export function getDockItems(lang: Locale): DockItem[] {
                 period: tr("2024 – Julio 2026", "2024 – July 2026"),
                 points: [
                   tr(
-                    "Desarrollo de sitios web para marcas de moda, restaurantes y diseño.",
-                    "Website development for fashion, restaurant and design brands.",
+                    "Diseño y desarrollo de sitios en Shopify enfocados en conversión para la marca y clientes de moda y restaurantes.",
+                    "Design and development of conversion-focused Shopify sites for the brand and for fashion and restaurant clients.",
                   ),
-                  tr("Campañas digitales en Meta.", "Digital campaigns on Meta."),
-                  tr("Edición de contenido audiovisual.", "Audiovisual content editing."),
+                  tr(
+                    "Planes de pauta, ejecución y optimización de campañas en Meta Ads, con informes de resultados.",
+                    "Ad plans, execution and optimization of Meta Ads campaigns, with results reports.",
+                  ),
+                  tr(
+                    "Producción y edición de contenido audiovisual para marcas.",
+                    "Production and editing of audiovisual content for brands.",
+                  ),
+                ],
+                tags: [
+                  "Shopify",
+                  "UX/UI",
+                  "Meta Ads",
+                  tr("Planes de pauta", "Ad plans"),
+                  tr("Edición de video", "Video editing"),
                 ],
               },
               {
-                title: tr("Proyectos web", "Web projects"),
+                title: tr("Diseño web, e-commerce y marketing", "Web design, e-commerce and marketing"),
                 org: "Freelance",
-                period: tr("2023 – Actual", "2023 – Present"),
+                period: tr("2023 – Presente", "2023 – Present"),
                 points: [
                   tr(
-                    "Sitios para marcas como Feria EVA, Culto, El Departamento TV y Cloud&Butter.",
-                    "Websites for brands like Feria EVA, Culto, El Departamento TV and Cloud&Butter.",
+                    "Sitios y e-commerce para El Departamento, Feria EVA, Mar de Palma y El Costurero de Meme. Más de 20 proyectos entregados.",
+                    "Websites and e-commerce for El Departamento, Feria EVA, Mar de Palma and El Costurero de Meme. Over 20 projects delivered.",
                   ),
                   tr(
-                    "Estructuración de portafolios y e-commerce en Squarespace, Shopify y WordPress.",
-                    "Portfolio and e-commerce structuring on Squarespace, Shopify and WordPress.",
+                    "Flujos de email marketing y automatizaciones en Klaviyo orientados a ventas.",
+                    "Sales-focused email marketing flows and automations in Klaviyo.",
                   ),
+                ],
+                tags: [
+                  "WordPress",
+                  "Shopify",
+                  "Squarespace",
+                  "Klaviyo",
+                  tr("Automatizaciones", "Automations"),
                 ],
               },
               {
@@ -449,76 +472,175 @@ export function getDockItems(lang: Locale): DockItem[] {
                 org: "Up Strategy",
                 period: tr("2023 · 6 meses", "2023 · 6 months"),
                 points: [
-                  tr("Conceptualización de marca.", "Brand conceptualization."),
                   tr(
-                    "Creación de contenido gráfico, video y banners.",
-                    "Graphic, video and banner content creation.",
+                    "Conceptualización de marca y creación de contenido gráfico, video y banners.",
+                    "Brand conceptualization and creation of graphic content, video and banners.",
                   ),
                   tr("Diseño de interfaces web.", "Web interface design."),
+                ],
+                tags: [
+                  "Branding",
+                  tr("Diseño gráfico", "Graphic design"),
+                  tr("Diseño de interfaces", "Interface design"),
+                ],
+              },
+            ],
+          },
+          {
+            label: tr("Proceso", "Process"),
+            meta: "03",
+            lead: tr(
+              "Cómo construyo un sitio, de la idea al lanzamiento.",
+              "How I build a site, from idea to launch.",
+            ),
+            entries: [
+              {
+                title: tr("Investigación", "Research"),
+                org: tr("Negocio, usuarios y referentes.", "Business, users and references."),
+                period: "01",
+                points: [],
+              },
+              {
+                title: tr("Arquitectura", "Architecture"),
+                org: tr("Mapa del sitio y flujos.", "Site map and flows."),
+                period: "02",
+                points: [],
+              },
+              {
+                title: tr("Diseño", "Design"),
+                org: tr("Wireframes y UI en Figma.", "Wireframes and UI in Figma."),
+                period: "03",
+                points: [],
+              },
+              {
+                title: tr("Desarrollo + IA", "Development + AI"),
+                org: tr(
+                  "Código a medida o Shopify / WordPress.",
+                  "Custom code or Shopify / WordPress.",
+                ),
+                period: "04",
+                points: [],
+              },
+              {
+                title: tr("Testeo", "Testing"),
+                org: tr(
+                  "Usabilidad, mapas de calor y rendimiento.",
+                  "Usability, heatmaps and performance.",
+                ),
+                period: "05",
+                points: [],
+              },
+              {
+                title: tr("Lanzamiento", "Launch"),
+                org: tr("Publicación, medición y mejoras.", "Publishing, measuring and improvements."),
+                period: "06",
+                points: [],
+              },
+            ],
+          },
+          {
+            label: "Apps",
+            meta: "04",
+            lead: tr("Aplicativos desarrollados con IA.", "Apps built with AI."),
+            entries: [
+              {
+                title: "Free Spirit",
+                org: tr("App de Shopify", "Shopify app"),
+                period: "25 h",
+                points: [
+                  tr(
+                    "Precios por ciudad en una sola tienda de Shopify.",
+                    "City-based prices in a single Shopify store.",
+                  ),
+                ],
+              },
+              {
+                title: "Tareas",
+                org: tr("App interna", "Internal app"),
+                period: "25 h",
+                points: [
+                  tr(
+                    "Tareas semanales del equipo, alertas y asistente IA.",
+                    "The team's weekly tasks, alerts and an AI assistant.",
+                  ),
+                ],
+              },
+              {
+                title: "Cronogramas",
+                org: tr("App interna", "Internal app"),
+                period: "20 h",
+                points: [
+                  tr(
+                    "Grilla de redes que el cliente aprueba por link.",
+                    "Social media grid that the client approves through a link.",
+                  ),
+                ],
+              },
+              {
+                title: "Macros",
+                org: tr("PWA con IA", "PWA with AI"),
+                period: "6 h",
+                points: [
+                  tr(
+                    "Describes lo que comes y la IA calcula los macros.",
+                    "You describe what you eat and the AI calculates the macros.",
+                  ),
                 ],
               },
             ],
           },
           {
             label: "Skills",
-            meta: "03",
+            meta: "05",
             groups: [
               {
-                title: tr("Web y e-commerce", "Web and e-commerce"),
+                title: "UX/UI",
                 items: [
-                  "UX / UI",
+                  tr("Flujos de usuario", "User flows"),
                   tr("Arquitectura web", "Web architecture"),
-                  "Shopify, Squarespace, WordPress",
+                  "Wireframes",
+                  tr("Prototipado", "Prototyping"),
+                  "Design systems",
+                  "Mobile-first",
                 ],
               },
               {
-                title: tr("IA y automatización", "AI and automation"),
+                title: tr("Desarrollo con IA", "Development with AI"),
                 items: [
-                  tr("Productos de e-commerce con IA", "AI-powered e-commerce products"),
-                  tr("Automatización de correos y flows", "Email and flow automation"),
-                  tr("Desarrollo con IA", "AI-assisted development"),
-                ],
-              },
-              {
-                title: tr("Contenido", "Content"),
-                items: [
-                  tr("Edición de video", "Video editing"),
-                  tr("Diseño gráfico", "Graphic design"),
-                  tr("Creación de contenido con IA", "AI content creation"),
-                ],
-              },
-              {
-                title: "Digital",
-                items: [
-                  tr("Pauta digital en Meta", "Paid media on Meta"),
-                  tr("Estrategia", "Strategy"),
-                  tr("Implementación", "Implementation"),
+                  tr(
+                    "Con Claude Code construyo sobre Next.js, React, TypeScript, Tailwind y Supabase.",
+                    "With Claude Code I build on Next.js, React, TypeScript, Tailwind and Supabase.",
+                  ),
+                  tr("Gemini API para funciones de IA.", "Gemini API for AI features."),
                 ],
               },
             ],
             chipsTitle: tr("Herramientas:", "Tools:"),
             chips: [
-              "Shopify",
-              "Squarespace",
-              "WordPress",
-              "Liquid",
-              "CSS",
-              "Next.js",
               "Figma",
-              "Photoshop",
-              "Illustrator",
-              "Adobe Creative Cloud",
-              "Premiere Pro",
-              "CapCut",
+              "Shopify",
+              "WordPress",
+              "Squarespace",
               "Klaviyo",
               "Meta Ads",
-              "Google Analytics",
-              "Claude",
+              "Maze",
+              "Hotjar",
+              "Photoshop",
+              "Illustrator",
+              "Vercel",
+              "Next.js",
+              "React",
+              "TypeScript",
+              "Tailwind",
+              "Supabase",
+              "Gemini API",
+              "Claude Code",
+              tr("Edición de video", "Video editing"),
             ],
           },
           {
             label: tr("Educación", "Education"),
-            meta: "04",
+            meta: "06",
             entries: [
               {
                 title: tr(

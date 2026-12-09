@@ -37,6 +37,9 @@ export function EntryList({ entries }: { entries: Entries }) {
               ))}
             </ul>
           )}
+          {e.tags && e.tags.length > 0 && (
+            <p className="mt-2 text-[11px] leading-snug text-black/60">{e.tags.join(" · ")}</p>
+          )}
         </li>
       ))}
     </ol>

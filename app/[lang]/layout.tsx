@@ -65,7 +65,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     name: NAME.alias,
     alternateName: NAME.full,
     url: SITE_URL,
-    jobTitle: pick(lang, "Diseñador y desarrollador web", "Web designer and developer"),
+    jobTitle: pick(lang, "Diseñador digital y multimedia", "Digital and multimedia designer"),
     email: CONTACT.email,
     address: { "@type": "PostalAddress", addressLocality: "Bogotá", addressCountry: "CO" },
     knowsAbout:
