@@ -29,6 +29,11 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // The résumé PDF lists a street address: it can be downloaded from the site but should not show up in search results.
+        source: "/cv/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
     ];
   },
 };

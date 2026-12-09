@@ -214,6 +214,19 @@ export default function MacWindow({
                 {p}
               </p>
             ))}
+            {current.download && (
+              <a
+                href={current.download.href}
+                download
+                data-cursor-hover
+                className="mb-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-black/20 px-4 py-2 text-[13px] font-medium transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a84ff]"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M7 1.5v7.2M3.8 5.7 7 8.9l3.2-3.2M2 11.8h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {current.download.label}
+              </a>
+            )}
             {current.stats && <StatRow stats={current.stats} />}
             {current.entries && <EntryList entries={current.entries} />}
             {current.groups && <GroupGrid groups={current.groups} />}

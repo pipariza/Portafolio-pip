@@ -63,6 +63,8 @@ export type WindowTab = {
   paragraphs?: string[];
   listTitle?: string;
   list?: string[];
+  /** A file to download (the résumé PDF), drawn as a button under the paragraphs. */
+  download?: { label: string; href: string };
   /** Shown as a mailto link with a copy button. */
   email?: string;
   /** Shown as a WhatsApp link with a copy button, under the email. */
@@ -362,6 +364,10 @@ export function getDockItems(lang: Locale): DockItem[] {
                 "Over 3 years of experience in web design and development, e-commerce and digital marketing. I take web projects from start to finish, from research and information architecture to development and measuring results, and I bring AI into my workflow to optimize processes and speed up delivery.",
               ),
             ],
+            download: {
+              label: tr("Descargar CV (PDF)", "Download CV (PDF, in Spanish)"),
+              href: "/cv/CV_Felipe_Ariza.pdf",
+            },
             stats: [
               { value: "3+", label: tr("años de experiencia", "years of experience") },
               { value: "20+", label: tr("proyectos entregados", "projects delivered") },
