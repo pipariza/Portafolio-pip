@@ -21,6 +21,13 @@ const PROJECT_TEXTS: Record<string, { role: Bi; summary: Bi }> = {
       en: "Website of an audiovisual design house in Bogotá. A video opens the page, one big sentence organizes everything else, and the navigation floats at the bottom, just as light on a phone as on a desktop.",
     },
   },
+  macisa: {
+    role: WEB_ROLE,
+    summary: {
+      es: "Sitio de Macisa, restaurante de cocina de autor en Toberín, Bogotá. Una fachada a pantalla completa abre la página, los platos firma, el chef y las preguntas frecuentes ordenan la visita, y la carta, la reserva por WhatsApp y el mapa quedan siempre a un toque.",
+      en: "Website of Macisa, a chef-driven restaurant in Toberín, Bogotá. A full-screen storefront opens the page, the signature dishes, the chef and the FAQ organize the visit, and the menu, WhatsApp booking and the map are always one tap away.",
+    },
+  },
   "el-departamento": {
     role: WEB_ROLE,
     summary: {
