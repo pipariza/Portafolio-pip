@@ -154,6 +154,7 @@ function SafariWindow({
   active,
   onSelect,
   fidelity,
+  own,
   host,
   name,
   accent,
@@ -173,6 +174,8 @@ function SafariWindow({
   onSelect: (i: number) => void;
   /** "final": the published site; "baja" / "media": a prototype of it (the address bar says so). */
   fidelity: Fidelity;
+  /** The prototype is Pip's own (not rebuilt from the final site): the bar and the alt text say "prototype", not "wireframes". */
+  own?: boolean;
   host: string;
   name: string;
   /** Color of the little site icon on each tab (the project's dock color). */
@@ -263,7 +266,11 @@ function SafariWindow({
                 </svg>
               )}
               <span className="truncate">
-                {fidelity === "baja" ? tr("Bocetos · baja fidelidad", "Sketches · low fidelity") : tr("Wireframes · media fidelidad", "Wireframes · mid fidelity")}
+                {fidelity === "baja"
+                  ? tr("Bocetos · baja fidelidad", "Sketches · low fidelity")
+                  : own
+                    ? tr("Prototipo · media fidelidad", "Prototype · mid fidelity")
+                    : tr("Wireframes · media fidelidad", "Wireframes · mid fidelity")}
                 <span className="text-black/60"> · {screen.label}</span>
               </span>
             </>
@@ -310,7 +317,7 @@ function SafariWindow({
           <motion.div key={`${fidelity}-${screen.id}`} {...fade} className="absolute inset-0">
             <ScrollShot
               shot={screen.desktop}
-              alt={tr(`${name}: ${screen.label}, en escritorio${protoAlt(fidelity, "es")}`, `${name}: ${screen.label}, on desktop${protoAlt(fidelity, "en")}`)}
+              alt={tr(`${name}: ${screen.label}, en escritorio${protoAlt(fidelity, "es", own)}`, `${name}: ${screen.label}, on desktop${protoAlt(fidelity, "en", own)}`)}
               viewportRatio={DESKTOP_RATIO}
               pageWidth={DESKTOP_PAGE_WIDTH}
               pace={pace}
@@ -391,6 +398,7 @@ function IPhone17({
   screens,
   active,
   fidelity,
+  own,
   name,
   pace,
   priority,
@@ -400,6 +408,7 @@ function IPhone17({
   screens: ProjectScreen[];
   active: number;
   fidelity: Fidelity;
+  own?: boolean;
   name: string;
   pace: number;
   priority: boolean;
@@ -452,7 +461,7 @@ function IPhone17({
                 <motion.div key={`${fidelity}-${screen.id}`} {...fade} className="absolute inset-0">
                   <ScrollShot
                     shot={screen.mobile}
-                    alt={tr(`${name}: ${screen.label}, en celular${protoAlt(fidelity, "es")}`, `${name}: ${screen.label}, on mobile${protoAlt(fidelity, "en")}`)}
+                    alt={tr(`${name}: ${screen.label}, en celular${protoAlt(fidelity, "es", own)}`, `${name}: ${screen.label}, on mobile${protoAlt(fidelity, "en", own)}`)}
                     viewportRatio={PHONE_RATIO}
                     pageWidth={MOBILE_PAGE_WIDTH}
                     pace={pace}
@@ -609,9 +618,10 @@ function FigmaMark({ className = "" }: { className?: string }) {
 }
 
 /** What a prototype adds to the alt text, so a screen reader never takes a sketch for the published site. */
-function protoAlt(f: Fidelity, lang: "es" | "en") {
+function protoAlt(f: Fidelity, lang: "es" | "en", own?: boolean) {
   if (f === "final") return "";
   if (f === "baja") return lang === "es" ? " (boceto a mano)" : " (hand sketch)";
+  if (own) return lang === "es" ? " (prototipo)" : " (prototype)";
   return " (wireframe)";
 }
 
@@ -623,7 +633,19 @@ const FIDELITIES: Fidelity[] = ["baja", "media", "final"];
  * the page that is open (the sketch, the wireframe or the published site) and, for the two prototypes, says in one
  * line what they are, including that they were rebuilt from the finished site.
  */
-function FidelityBar({ value, onChange }: { value: Fidelity; onChange: (f: Fidelity) => void }) {
+function FidelityBar({
+  value,
+  onChange,
+  available,
+  own,
+}: {
+  value: Fidelity;
+  onChange: (f: Fidelity) => void;
+  /** The stages this project has: a project can skip the sketch (e.g. Macisa has only Media and Final). */
+  available: Fidelity[];
+  /** Pip's own prototype: the caption says so instead of "rebuilt from the final site". */
+  own?: boolean;
+}) {
   const { tr } = useLocale();
   const names: Record<Fidelity, string> = { baja: tr("Baja", "Low"), media: tr("Media", "Mid"), final: "Final" };
   const caption =
@@ -632,7 +654,12 @@ function FidelityBar({ value, onChange }: { value: Fidelity; onChange: (f: Fidel
           "Bocetos a mano para decidir la estructura y el orden de cada página. Reconstruidos a partir del sitio final.",
           "Hand sketches to decide the structure and order of each page. Rebuilt from the final site.",
         )
-      : value === "media"
+      : value === "media" && own
+        ? tr(
+            "Mi prototipo: estructura, jerarquía y contenido de cada pantalla, en escritorio y celular.",
+            "My own prototype: the structure, hierarchy and content of each screen, on desktop and mobile.",
+          )
+        : value === "media"
         ? tr(
             "Wireframes en grises con el contenido real: retícula de columnas, jerarquía y llamados a la acción. Reconstruidos a partir del sitio final.",
             "Grey wireframes with the real content: a column grid, hierarchy and calls to action. Rebuilt from the final site.",
@@ -648,7 +675,7 @@ function FidelityBar({ value, onChange }: { value: Fidelity; onChange: (f: Fidel
         <span className="pl-3 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-black/60">
           {tr("Fidelidad", "Fidelity")}
         </span>
-        {FIDELITIES.map((f) => (
+        {FIDELITIES.filter((f) => available.includes(f)).map((f) => (
           <button
             key={f}
             type="button"
@@ -742,7 +769,17 @@ export default function ProjectMac({
   // The published site or one of its prototypes (sketch / wireframe), when the project has them.
   const [fidelity, setFidelity] = useState<Fidelity>("final");
   const protos = project.prototypes;
-  const shown = fidelity === "final" || !protos ? screens : protos[fidelity];
+  const screensOf = (f: Fidelity) => (f === "final" || !protos ? screens : (protos[f] ?? screens));
+  const shown = screensOf(fidelity);
+  const availableFidelities = FIDELITIES.filter((f) => f === "final" || !!protos?.[f]);
+  // A prototype can have other screens than the final site (Macisa's has the open menu and the carta, the site has
+  // two pages), so when the switch changes, stay on the same screen if it exists there and go to the first if not.
+  const changeFidelity = (f: Fidelity) => {
+    const target = screensOf(f);
+    const same = target.findIndex((s) => s.id === shown[active]?.id);
+    setActive(same >= 0 ? same : 0);
+    setFidelity(f);
+  };
   // Safari's window: open, closed (a Safari icon stays on the desktop) or
   // minimized (a thumbnail waits in the dock, at its right end); zoomed is full screen.
   const dockRef = useRef<HTMLElement>(null);
@@ -847,6 +884,7 @@ export default function ProjectMac({
                     active={active}
                     onSelect={setActive}
                     fidelity={fidelity}
+                    own={protos?.own}
                     host={host}
                     name={project.name}
                     accent={project.dock?.bg ?? "#8aa5a2"}
@@ -872,6 +910,7 @@ export default function ProjectMac({
                 screens={shown}
                 active={active}
                 fidelity={fidelity}
+                own={protos?.own}
                 name={project.name}
                 pace={pace}
                 priority={first}
@@ -881,7 +920,7 @@ export default function ProjectMac({
             </div>
           </div>
 
-          {protos && <FidelityBar value={fidelity} onChange={setFidelity} />}
+          {protos && <FidelityBar value={fidelity} onChange={changeFidelity} available={availableFidelities} own={protos.own} />}
 
           <PillTabs screens={shown} active={active} onSelect={setActive} />
 

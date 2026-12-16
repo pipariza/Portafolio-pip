@@ -45,6 +45,13 @@ export type ProjectScreen = {
   mobile: ShotImage;
 };
 
+/**
+ * The prototypes of a project, one list of screens per fidelity stage. `baja` is optional: a project can have only
+ * its mid-fidelity (Figma) stage. `own` marks prototypes made by Pip (lib/prototypes-own.ts) instead of
+ * rebuilt from the finished site (lib/prototypes.ts), because the captions must not say they were "rebuilt".
+ */
+export type ProjectPrototypes = { baja?: ProjectScreen[]; media: ProjectScreen[]; own?: boolean };
+
 export type Project = {
   slug: string;
   name: string;
@@ -67,7 +74,7 @@ export type Project = {
    * fidelity) and grey wireframes (mid fidelity). They are rebuilt from the structure of the finished site
    * (see lib/prototypes.ts) and shown with the "Fidelidad" switch of the Mac layout.
    */
-  prototypes?: { baja: ProjectScreen[]; media: ProjectScreen[] };
+  prototypes?: ProjectPrototypes;
   /** Live site, shown as a "Ver sitio" link and in the browser bar. */
   url?: string;
   /** Multiplies how long the slow tour of each capture takes (default 1; higher is calmer). */
