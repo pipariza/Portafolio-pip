@@ -87,10 +87,10 @@ function StatusIcons({ hover }: { hover: string }) {
           <path d="m10 10 3.6 3.6" />
         </svg>
       </button>
-      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true" className="max-lg:hidden">
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true" className="max-xl:hidden">
         <path d="M8 2.2c2 0 3.8.8 5.1 2.1l1.1-1.2A8.9 8.9 0 0 0 8 .6a8.9 8.9 0 0 0-6.2 2.5l1.1 1.2A7.2 7.2 0 0 1 8 2.2Zm0 3.4c1.1 0 2.1.4 2.9 1.2l1.1-1.2A6 6 0 0 0 8 4a6 6 0 0 0-4 1.6l1.1 1.2c.8-.8 1.8-1.2 2.9-1.2Zm0 3.3c.5 0 1 .2 1.4.6L8 11.1 6.6 9.5c.4-.4.9-.6 1.4-.6Z" />
       </svg>
-      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true" className="max-lg:hidden">
+      <svg width="26" height="12" viewBox="0 0 26 12" fill="none" aria-hidden="true" className="max-xl:hidden">
         <rect x=".5" y=".5" width="22" height="11" rx="3.2" stroke="currentColor" opacity=".45" />
         <rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor" />
         <path d="M24 4v4c.8-.3 1.4-1.1 1.4-2S24.8 4.3 24 4Z" fill="currentColor" opacity=".5" />
@@ -206,7 +206,7 @@ export default function MacMenuBar({
   return (
     <header className="fixed inset-x-0 top-0 z-[70]">
       <div
-        className={`flex h-[34px] items-center pl-3 pr-2 text-[13px] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300 md:px-4 ${skin.bar}`}
+        className={`flex h-[34px] items-center whitespace-nowrap pl-3 pr-2 text-[13px] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-300 md:px-4 ${skin.bar}`}
       >
         <nav aria-label={tr("Principal", "Main")} className="flex min-w-0 items-center gap-2.5 md:gap-3">
           {!isHome && (

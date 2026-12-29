@@ -33,7 +33,7 @@ export const PAGES = {
   },
   work: {
     path: "/work",
-    title: { es: "Work — Pip Ariza", en: "Work — Pip Ariza" },
+    title: { es: "Trabajos — Pip Ariza", en: "Work — Pip Ariza" },
     description: {
       es: "Proyectos de diseño y desarrollo web de Pip Ariza: tiendas Shopify, sitios en WordPress y marcas como Visual Living, El Departamento y Feria EVA.",
       en: "Web design and development projects by Pip Ariza: Shopify stores, WordPress sites and brands like Visual Living, El Departamento and Feria EVA.",
@@ -57,7 +57,7 @@ export const PAGES = {
   },
   about: {
     path: "/about",
-    title: { es: "About — Pip Ariza", en: "About — Pip Ariza" },
+    title: { es: "Sobre mí — Pip Ariza", en: "About — Pip Ariza" },
     description: {
       es: "Quién es Pip Ariza (Duvan Felipe Colmenares Ariza): más de tres años en diseño y desarrollo web, e-commerce, pauta digital y edición de video, desde Bogotá.",
       en: "Who Pip Ariza (Duvan Felipe Colmenares Ariza) is: over three years in web design and development, e-commerce, digital advertising and video editing, from Bogotá.",

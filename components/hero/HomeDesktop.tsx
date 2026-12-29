@@ -40,12 +40,12 @@ function DockPicture({ src, className }: { src: string; className?: string }) {
 
 // The dock: an app icon each (Safari, Apps and QuickTime for the three areas; Notes and Mail are the
 // ones of the Apps dock). The Notes icon opens the CV note of the Apps desktop (/apps#cv).
-const DOCK_ITEMS: { href: string; label: string; aria: { es: string; en: string }; icon: string }[] = [
-  { href: "/work", label: "Work", aria: { es: "Work", en: "Work" }, icon: "/dock/safari.webp" },
-  { href: "/apps", label: "Apps", aria: { es: "Apps", en: "Apps" }, icon: "/dock/apps.webp" },
-  { href: "/video", label: "Video", aria: { es: "Video", en: "Video" }, icon: "/dock/quicktime.webp" },
-  { href: "/apps#cv", label: "CV", aria: { es: "Currículum (CV)", en: "Resume (CV)" }, icon: "/dock/notas.avif" },
-  { href: "/contacto", label: "Contact", aria: { es: "Contact", en: "Contact" }, icon: "/dock/mail.avif" },
+const DOCK_ITEMS: { href: string; label: { es: string; en: string }; aria: { es: string; en: string }; icon: string }[] = [
+  { href: "/work", label: { es: "Trabajos", en: "Work" }, aria: { es: "Trabajos", en: "Work" }, icon: "/dock/safari.webp" },
+  { href: "/apps", label: { es: "Apps", en: "Apps" }, aria: { es: "Apps", en: "Apps" }, icon: "/dock/apps.webp" },
+  { href: "/video", label: { es: "Video", en: "Video" }, aria: { es: "Video", en: "Video" }, icon: "/dock/quicktime.webp" },
+  { href: "/apps#cv", label: { es: "CV", en: "CV" }, aria: { es: "Currículum (CV)", en: "Resume (CV)" }, icon: "/dock/notas.avif" },
+  { href: "/contacto", label: { es: "Contacto", en: "Contact" }, aria: { es: "Contacto", en: "Contact" }, icon: "/dock/mail.avif" },
 ];
 
 /* ---------- widgets ---------- */
@@ -479,7 +479,7 @@ function HomeDock({
           data-cursor-hover
           className={`group/dock outline-none ${DOCK_ICON}`}
         >
-          <DockTooltip label={label} />
+          <DockTooltip label={label[lang]} />
           <span className="absolute inset-0 block rounded-[22%] transition-transform duration-200 ease-out group-hover/dock:-translate-y-1.5 group-hover/dock:scale-110 group-focus-visible/dock:-translate-y-1.5 group-focus-visible/dock:ring-2 group-focus-visible/dock:ring-[#0a84ff]">
             <DockPicture src={icon} className="h-full w-full drop-shadow-[0_3px_5px_rgba(0,0,0,0.3)]" />
           </span>

@@ -9,11 +9,11 @@ import MacMenuBar from "./MacMenuBar";
 // The pages of the menu: their internal path and their label in each language.
 const LINKS = [
   { path: "/", es: "Inicio", en: "Home" },
-  { path: "/work", es: "Work", en: "Work" },
+  { path: "/work", es: "Trabajos", en: "Work" },
   { path: "/apps", es: "Apps", en: "Apps" },
   { path: "/video", es: "Video", en: "Video" },
-  { path: "/about", es: "About", en: "About" },
-  { path: "/contacto", es: "Contact", en: "Contact" },
+  { path: "/about", es: "Sobre mí", en: "About" },
+  { path: "/contacto", es: "Contacto", en: "Contact" },
 ];
 
 function isLinkActive(pathname: string, path: string) {

@@ -95,7 +95,7 @@ export default function AboutDesktop() {
 
                 <div className="px-6 py-9 md:px-14 md:py-14">
                   <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.08em] text-black/60">
-                    About
+                    {tr("Sobre mí", "About")}
                   </p>
                   <h1 className="mb-4 text-3xl font-medium leading-tight tracking-tight md:text-5xl">
                     {tr(
@@ -134,7 +134,7 @@ export default function AboutDesktop() {
           </AnimatePresence>
           <AnimatePresence initial={false}>
             {win === "closed" && (
-              <DesktopShortcut key="shortcut" label={tr("Notas", "Notes")} aria={tr("Abrir Notas: About", "Open Notes: About")} onOpen={open} buttonRef={shortcutRef}>
+              <DesktopShortcut key="shortcut" label={tr("Notas", "Notes")} aria={tr("Abrir Notas: Sobre mí", "Open Notes: About")} onOpen={open} buttonRef={shortcutRef}>
                 <Image
                   src="/dock/notas.avif"
                   alt=""
@@ -149,7 +149,7 @@ export default function AboutDesktop() {
       </div>
 
       <MiniDock tone="light" show={win === "minimized"}>
-        <DockTile tone="light" title={tr("Notas: About", "Notes: About")} onRestore={open} buttonRef={tileRef}>
+        <DockTile tone="light" title={tr("Notas: Sobre mí", "Notes: About")} onRestore={open} buttonRef={tileRef}>
           <span className="absolute inset-x-[12%] top-[36%] h-[8%] rounded-full bg-black/25" />
           <span className="absolute inset-x-[12%] top-[52%] h-[8%] rounded-full bg-black/15" />
           <span className="absolute left-[12%] top-[68%] h-[8%] w-[45%] rounded-full bg-black/15" />

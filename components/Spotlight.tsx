@@ -44,11 +44,11 @@ type Item = {
 function buildItems(tr: (es: string, en: string) => string, lang: "es" | "en", projects: { slug: string; name: string }[]): Item[] {
   const pages: Item[] = [
     { id: "inicio", title: tr("Inicio", "Home"), kind: "page", href: "/", keywords: "inicio home principal escritorio finder pip ariza", Glyph: HomeGlyph },
-    { id: "work", title: "Work", kind: "page", href: "/work", keywords: "work trabajo diseño web design projects proyectos sitios websites shopify wordpress marcas brands", Glyph: BrowserGlyph },
+    { id: "work", title: tr("Trabajos", "Work"), kind: "page", href: "/work", keywords: "work trabajo diseño web design projects proyectos sitios websites shopify wordpress marcas brands", Glyph: BrowserGlyph },
     { id: "apps", title: "Apps", kind: "page", href: "/apps", keywords: "apps aplicativos web productos products ia ai inteligencia artificial", Glyph: GridGlyph },
     { id: "video", title: "Video", kind: "page", href: "/video", keywords: "video edición editing reels motion clips vertical", Glyph: FilmGlyph },
-    { id: "about", title: "About", kind: "page", href: "/about", keywords: "about sobre mí quién soy who experiencia experience años years duvan felipe colmenares ariza pip", Glyph: UserGlyph },
-    { id: "contacto", title: "Contact", kind: "page", href: "/contacto", keywords: "contact contacto escribir write mensaje message correo email formulario form", Glyph: MailGlyph },
+    { id: "about", title: tr("Sobre mí", "About"), kind: "page", href: "/about", keywords: "about sobre mí quién soy who experiencia experience años years duvan felipe colmenares ariza pip", Glyph: UserGlyph },
+    { id: "contacto", title: tr("Contacto", "Contact"), kind: "page", href: "/contacto", keywords: "contact contacto escribir write mensaje message correo email formulario form", Glyph: MailGlyph },
   ];
   const projectItems: Item[] = projects.map(({ slug, name }) => ({
     id: `p-${slug}`,

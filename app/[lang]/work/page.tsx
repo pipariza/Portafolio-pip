@@ -16,7 +16,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
   return (
     <main id="contenido" tabIndex={-1} className="outline-none">
       <h1 className="sr-only">
-        {pick(lang, "Work: proyectos de diseño y desarrollo web de Pip Ariza", "Work: web design and development projects by Pip Ariza")}
+        {pick(lang, "Trabajos: proyectos de diseño y desarrollo web de Pip Ariza", "Work: web design and development projects by Pip Ariza")}
       </h1>
       <WorkSection />
     </main>
