@@ -59,8 +59,8 @@ export const PAGES = {
     path: "/about",
     title: { es: "Sobre mí — Pip Ariza", en: "About — Pip Ariza" },
     description: {
-      es: "Quién es Pip Ariza (Duvan Felipe Colmenares Ariza): más de tres años en diseño y desarrollo web, e-commerce, pauta digital y edición de video, desde Bogotá.",
-      en: "Who Pip Ariza (Duvan Felipe Colmenares Ariza) is: over three years in web design and development, e-commerce, digital advertising and video editing, from Bogotá.",
+      es: "Quién es Pip Ariza (Duvan Felipe Colmenares Ariza): más de cuatro años en diseño UX/UI, desarrollo web, aplicativos con IA, branding, e-commerce y marketing digital, desde Bogotá.",
+      en: "Who Pip Ariza (Duvan Felipe Colmenares Ariza) is: over four years in UX/UI design, web development, AI-powered apps, branding, e-commerce and digital marketing, from Bogotá.",
     },
   },
   contact: {

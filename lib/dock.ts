@@ -360,8 +360,8 @@ export function getDockItems(lang: Locale): DockItem[] {
                 `I am ${NAME.full} and I work under the name ${NAME.alias}.`,
               ),
               tr(
-                "Más de 3 años de experiencia en diseño y desarrollo web, e-commerce y marketing digital. Llevo proyectos web de principio a fin, desde la investigación y la arquitectura de información hasta el desarrollo y la medición de resultados, e integro la IA en mi flujo de trabajo para optimizar procesos y acelerar entregas.",
-                "Over 3 years of experience in web design and development, e-commerce and digital marketing. I take web projects from start to finish, from research and information architecture to development and measuring results, and I bring AI into my workflow to optimize processes and speed up delivery.",
+                "Más de 4 años de experiencia en diseño y desarrollo web, e-commerce y marketing digital. Llevo proyectos web de principio a fin, desde la investigación y la arquitectura de información hasta el desarrollo y la medición de resultados, e integro la IA en mi flujo de trabajo para optimizar procesos y acelerar entregas.",
+                "Over 4 years of experience in web design and development, e-commerce and digital marketing. I take web projects from start to finish, from research and information architecture to development and measuring results, and I bring AI into my workflow to optimize processes and speed up delivery.",
               ),
             ],
             download: {
@@ -369,7 +369,7 @@ export function getDockItems(lang: Locale): DockItem[] {
               href: "/cv/CV_Felipe_Ariza.pdf",
             },
             stats: [
-              { value: "3+", label: tr("años de experiencia", "years of experience") },
+              { value: "4+", label: tr("años de experiencia", "years of experience") },
               { value: "20+", label: tr("proyectos entregados", "projects delivered") },
               { value: "4", label: tr("aplicativos desarrollados con IA", "apps built with AI") },
             ],

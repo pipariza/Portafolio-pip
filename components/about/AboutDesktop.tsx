@@ -25,9 +25,75 @@ import { wallpaperStyle } from "@/components/mac/wallpaper";
  */
 
 const STATS = [
-  { value: "3+", es: "Años de experiencia", en: "Years of experience" },
+  { value: "4+", es: "Años de experiencia", en: "Years of experience" },
   { value: "20+", es: "Proyectos entregados", en: "Projects delivered" },
   { value: "IA", es: "Foco en aplicativos", en: "Focus on apps" },
+];
+
+// Everything Pip does, in the order a project goes through it.
+const AREAS = [
+  {
+    title: { es: "Estrategia e investigación", en: "Strategy and research" },
+    text: {
+      es: "Brief, investigación de usuarios y referentes, arquitectura de información y flujos antes de dibujar la primera pantalla.",
+      en: "Brief, user and reference research, information architecture and flows before drawing the first screen.",
+    },
+  },
+  {
+    title: { es: "UX/UI", en: "UX/UI" },
+    text: {
+      es: "Wireframes, prototipos en Figma, design systems y diseño mobile-first, validados con pruebas de usabilidad (Maze) y mapas de calor (Hotjar).",
+      en: "Wireframes, Figma prototypes, design systems and mobile-first design, validated with usability testing (Maze) and heatmaps (Hotjar).",
+    },
+  },
+  {
+    title: { es: "Diseño gráfico y branding", en: "Graphic design and branding" },
+    text: {
+      es: "Identidad de marca, piezas para redes y pauta, banners y edición de video, para que todo hable el mismo idioma.",
+      en: "Brand identity, social and ad pieces, banners and video editing, so that everything speaks the same language.",
+    },
+  },
+  {
+    title: { es: "Desarrollo web y e-commerce", en: "Web development and e-commerce" },
+    text: {
+      es: "Tiendas en Shopify, sitios en WordPress y Squarespace, desarrollo a medida con Next.js y React, y gestión de marketplaces.",
+      en: "Shopify stores, WordPress and Squarespace sites, custom development with Next.js and React, and marketplace management.",
+    },
+  },
+  {
+    title: { es: "Aplicativos con IA", en: "Apps with AI" },
+    text: {
+      es: "Apps que complementan el sitio o el negocio: herramientas internas, asistentes y automatizaciones con Claude Code, Supabase y APIs de IA.",
+      en: "Apps that complement the site or the business: internal tools, assistants and automations with Claude Code, Supabase and AI APIs.",
+    },
+  },
+  {
+    title: { es: "Integraciones", en: "Integrations" },
+    text: {
+      es: "Conexión de APIs, CRM y servidores MCP para que las herramientas se hablen entre sí y haya menos trabajo manual.",
+      en: "API, CRM and MCP server connections, so that tools talk to each other and there is less manual work.",
+    },
+  },
+  {
+    title: { es: "Email y pauta digital", en: "Email and digital advertising" },
+    text: {
+      es: "Flujos automatizados de email y SMS en Klaviyo, campañas en Meta Ads y medición de resultados para mejorar cada entrega.",
+      en: "Automated email and SMS flows in Klaviyo, Meta Ads campaigns and results tracking to improve each delivery.",
+    },
+  },
+  {
+    title: { es: "Metodologías ágiles", en: "Agile ways of working" },
+    text: {
+      es: "Entregas cortas e iterativas, prioridades visibles y retroalimentación constante con el cliente.",
+      en: "Short, iterative deliveries, visible priorities and constant feedback with the client.",
+    },
+  },
+];
+
+const TOOLS = [
+  "Figma", "Photoshop", "Illustrator", "Shopify", "WordPress", "Squarespace",
+  "Klaviyo", "Meta Ads", "Maze", "Hotjar", "ChatGPT", "Claude", "Claude Code",
+  "Gemini API", "Next.js", "React", "TypeScript", "Tailwind", "Supabase", "Vercel",
 ];
 
 const WALLPAPER_STYLE = wallpaperStyle(["#f3efe6", "#dcd6e6", "#9aa3c4"]);
@@ -78,9 +144,9 @@ export default function AboutDesktop() {
                 initial="hidden"
                 animate="shown"
                 exit="gone"
-                className="w-full overflow-hidden rounded-[14px] bg-white/70 shadow-[0_0_0_0.5px_rgba(0,0,0,0.2),0_40px_80px_-24px_rgba(30,40,40,0.5),0_12px_28px_-10px_rgba(30,40,40,0.3)] backdrop-blur-[40px] backdrop-saturate-[1.6]"
+                className="flex w-full flex-col overflow-hidden rounded-[14px] lg:max-h-[calc(max(100vh,640px)-80px)] bg-white/70 shadow-[0_0_0_0.5px_rgba(0,0,0,0.2),0_40px_80px_-24px_rgba(30,40,40,0.5),0_12px_28px_-10px_rgba(30,40,40,0.3)] backdrop-blur-[40px] backdrop-saturate-[1.6]"
               >
-                <div className="relative flex h-[52px] items-center border-b border-black/[0.12] bg-[#f3f1ee]/90 px-4">
+                <div className="relative flex h-[52px] shrink-0 items-center border-b border-black/[0.12] bg-[#f3f1ee]/90 px-4">
                   <TrafficLights
                     fixedSize
                     canZoom={false}
@@ -93,17 +159,28 @@ export default function AboutDesktop() {
                   </p>
                 </div>
 
-                <div className="px-6 py-9 md:px-14 md:py-14">
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label={tr("Sobre mí", "About")}
+                  className="min-h-0 overflow-y-auto overscroll-contain px-6 py-9 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0a84ff] md:px-14 md:py-12"
+                >
                   <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.08em] text-black/60">
                     {tr("Sobre mí", "About")}
                   </p>
-                  <h1 className="mb-4 text-3xl font-medium leading-tight tracking-tight md:text-5xl">
+                  <h1 className="mb-5 text-3xl font-medium leading-tight tracking-tight md:text-4xl">
                     {tr(
-                      "Diseño y desarrollo web con foco en aplicativos con IA — la edición de video, como diferencial.",
-                      "Web design and development focused on AI-powered apps — video editing as a differentiator.",
+                      "Diseño y construyo experiencias digitales, del brief al lanzamiento, con IA en cada paso.",
+                      "I design and build digital experiences, from brief to launch, with AI at every step.",
                     )}
                   </h1>
-                  <p className="mb-12 text-[15px] text-black/60">
+                  <p className="mb-4 text-[15px] leading-relaxed">
+                    {tr(
+                      "Me formé en Diseño Digital y Multimedia y llevo más de 4 años uniendo diseño, desarrollo y marketing. Entiendo el negocio, investigo a sus usuarios, diseño la experiencia, la construyo y mido cómo funciona. Uso Claude y ChatGPT para agilizar procesos y entregar más rápido, sin delegar el criterio.",
+                      "I studied Digital Design and Multimedia and I have spent over 4 years bringing together design, development and marketing. I understand the business, research its users, design the experience, build it and measure how it works. I use Claude and ChatGPT to speed up processes and deliver faster, without handing over judgment.",
+                    )}
+                  </p>
+                  <p className="mb-10 text-[13px] text-black/60">
                     {tr(
                       `${NAME.alias} es el nombre con el que trabajo. Mi nombre completo es ${NAME.full}.`,
                       `${NAME.alias} is the name I work under. My full name is ${NAME.full}.`,
@@ -121,10 +198,33 @@ export default function AboutDesktop() {
                     ))}
                   </div>
 
+                  <h2 className="mb-5 mt-12 border-t border-black/10 pt-8 text-xl font-semibold tracking-tight">
+                    {tr("Lo que hago", "What I do")}
+                  </h2>
+                  <ul className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+                    {AREAS.map((area) => (
+                      <li key={area.title.es}>
+                        <h3 className="mb-1 text-[15px] font-semibold">{area.title[lang]}</h3>
+                        <p className="text-[13.5px] leading-relaxed text-black/70">{area.text[lang]}</p>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <h2 className="mb-3 mt-10 text-[11px] font-semibold uppercase tracking-[0.08em] text-black/60">
+                    {tr("Herramientas", "Tools")}
+                  </h2>
+                  <ul className="flex flex-wrap gap-2">
+                    {TOOLS.map((tool) => (
+                      <li key={tool} className="rounded-full border border-black/10 bg-white/60 px-3 py-1 text-[12px]">
+                        {tool}
+                      </li>
+                    ))}
+                  </ul>
+
                   <Link
                     href={href("/apps#cv")}
                     data-cursor-hover
-                    className="mt-12 inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-[#1d1d1f] px-6 text-[14px] font-semibold text-white outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-[#0a84ff] focus-visible:ring-offset-2 md:h-10"
+                    className="mt-10 inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-[#1d1d1f] px-6 text-[14px] font-semibold text-white outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-[#0a84ff] focus-visible:ring-offset-2 md:h-10"
                   >
                     {tr("Saber más", "Learn more")} <span aria-hidden="true">→</span>
                   </Link>
